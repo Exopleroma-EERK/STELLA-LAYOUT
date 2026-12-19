@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gerador de perfil · Stella</title>
+  <meta name="description" content="Monte o cartão de perfil da Stella e baixe o arquivo .stella.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#050507">
+</head>
+<body>
+  <header class="topo">
+    <h1><svg class="estrela" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,3.0 36.4,26.5 50,50" fill="rgb(248,248,255)"/><polygon points="50.0,3.0 63.6,26.5 50,50" fill="rgb(176,176,186)"/><polygon points="90.7,26.5 63.6,26.5 50,50" fill="rgb(232,232,239)"/><polygon points="90.7,26.5 77.1,50.0 50,50" fill="rgb(158,158,168)"/><polygon points="90.7,73.5 77.1,50.0 50,50" fill="rgb(214,214,221)"/><polygon points="90.7,73.5 63.6,73.5 50,50" fill="rgb(140,140,150)"/><polygon points="50.0,97.0 63.6,73.5 50,50" fill="rgb(198,198,205)"/><polygon points="50.0,97.0 36.4,73.5 50,50" fill="rgb(128,128,138)"/><polygon points="9.3,73.5 36.4,73.5 50,50" fill="rgb(214,214,221)"/><polygon points="9.3,73.5 22.9,50.0 50,50" fill="rgb(140,140,150)"/><polygon points="9.3,26.5 22.9,50.0 50,50" fill="rgb(232,232,239)"/><polygon points="9.3,26.5 36.4,26.5 50,50" fill="rgb(158,158,168)"/></svg><span class="titulo">Gerador de perfil</span><small>Stella</small></h1>
+    <div class="acoes">
+      <button id="desfazer" title="Desfazer (Ctrl+Z)" aria-label="Desfazer">↶</button>
+      <button id="refazer" title="Refazer (Ctrl+Y)" aria-label="Refazer">↷</button>
+      <button id="importar">Importar</button>
+      <button id="padrao" title="Voltar ao cartão padrão">Padrão</button>
+      <button id="exportar" class="primario">Baixar .stella</button>
+      <input id="arquivo" type="file" accept=".stella,.json,image/png,image/jpeg,image/webp" hidden>
+    </div>
+  </header>
+
+  <main class="area">
+    <aside class="painel" aria-label="Fundo e elementos">
+      <section>
+        <h2>Formato</h2>
+        <div class="segmento" id="orientacao" role="radiogroup" aria-label="Formato do cartão">
+          <button data-v="landscape" role="radio">▭ Paisagem</button>
+          <button data-v="portrait" role="radio">▯ Retrato</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Fundo</h2>
+        <div class="segmento" id="fundo-tipo" role="radiogroup">
+          <button data-v="default" role="radio">Padrão</button>
+          <button data-v="image" role="radio">Imagem</button>
+          <button data-v="color" role="radio">Cor</button>
+        </div>
+        <div id="fundo-opcoes"></div>
+        <input id="fundo-arquivo" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      </section>
+
+      <section class="cresce">
+        <h2>Elementos</h2>
+        <div class="adicionar">
+          <button data-add="text">+ Texto</button>
+          <button data-add="rect">+ Retângulo</button>
+          <button data-add="avatar">+ Avatar</button>
+          <button data-add="progress">+ Progresso do XP</button>
+        </div>
+        <ol id="elementos" class="lista"></ol>
+      </section>
+
+      <section>
+        <h2>Prévia com</h2>
+        <label class="campo"><span>Nome</span><input id="ex-nome" value="Stella Octangula" maxlength="40"></label>
+        <label class="campo"><span>@</span><input id="ex-user" value="stella" maxlength="32"></label>
+        <button id="ex-avatar">Trocar avatar de exemplo</button>
+        <input id="ex-avatar-arquivo" type="file" accept="image/*" hidden>
+      </section>
+    </aside>
+
+    <section class="palco" aria-label="Prévia">
+      <canvas id="tela" width="1920" height="1080"></canvas>
+      <p class="dica">Clique para selecionar, arraste para mover e use o quadradinho para redimensionar. Setas movem 1 px (Shift: 10).</p>
+      <ul id="erros" class="erros" hidden></ul>
+    </section>
+
+    <aside class="painel" aria-label="Propriedades">
+      <h2 id="prop-titulo">Propriedades</h2>
+      <div id="propriedades"><p class="vazio">Selecione um elemento.</p></div>
+    </aside>
+  </main>
+
+  <footer class="rodape">
+    Depois de baixar, use <code>/perfil layout</code> ou <code>*perfil layout</code> no Discord e envie o arquivo.
+    A prévia usa as fontes do seu computador; o bot usa as dele.
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
